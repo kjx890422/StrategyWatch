@@ -1,0 +1,181 @@
+# Strategy 盯盘的本地配置。
+# 第一次启动时会复制成 config.yaml。config.yaml 不会进入 git，令牌写在那里即可。
+# 把 sec_user_agent 里的邮箱换成你自己的。SEC 要求自动访问带上可联系到你的说明。
+
+notify_on_start: true
+
+http:
+  sec_user_agent: "StrategyWatch/1.0 (personal research; please-set-your-email@example.com)"
+  browser_user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  timeout_seconds: 25
+  retries: 3
+
+sec:
+  cik: "0001050446"
+  # 官方公司 Atom，已按 8-K 过滤。程序每轮都会拉它。
+  atom_8k_url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001050446&type=8-K&dateb=&owner=exclude&count=10&output=atom"
+  # 官方 submissions JSON。Atom 打不开时仍能看到 8-K，也会带上 10-Q、10-K、招股补充。
+  submissions_url: "https://data.sec.gov/submissions/CIK0001050446.json"
+  forms:
+    - "8-K"
+    - "8-K/A"
+    - "10-Q"
+    - "10-Q/A"
+    - "10-K"
+    - "10-K/A"
+    - "424B5"
+    - "424B3"
+    - "S-3"
+    - "S-3/A"
+    - "FWP"
+  # 只下载 8-K 正文并摘数字。季报和招股书只发链接。
+  fetch_text_forms:
+    - "8-K"
+    - "8-K/A"
+  interval_seconds: 45
+  jitter_seconds: 20
+  max_document_bytes: 1200000
+  # 一期动用美元储备达到这么多百万美元时，标题加上「留意」。
+  reserve_warn_million: 100
+
+# X。不需要登录，也不需要开发者密钥。大陆网络经常打不开，失败只跳过这一路。
+x:
+  enabled: true
+  interval_seconds: 60
+  jitter_seconds: 30
+  max_alerts_per_poll: 5
+  accounts:
+    - handle: "saylor"
+      name: "Michael Saylor"
+      enabled: true
+    - handle: "Strategy"
+      name: "Strategy"
+      enabled: true
+  # 按顺序试。第一个能解析出时间线的就用。{handle} 会换成账号名。
+  endpoints:
+    - kind: syndication
+      url: "https://syndication.twitter.com/srv/timeline-profile/screen-name/{handle}"
+    - kind: rss
+      url: "https://fxtwitter.com/{handle}/feed.xml?count=15"
+    - kind: rss
+      url: "https://fixupx.com/{handle}/feed.xml?count=15"
+    - kind: rss
+      url: "https://xfixup.com/{handle}/feed.xml?count=15"
+
+press:
+  enabled: true
+  urls:
+    - "https://www.strategy.com/press"
+  interval_seconds: 900
+  jitter_seconds: 120
+
+chain:
+  # 留空。Strategy 没有在 SEC 文件里公布比特币地址，程序不会猜。
+  # 你自己核对过之后，可以按下面的样子添加：
+  # addresses:
+  #   - address: "bc1q..."
+  #     label: "你自己的称呼"
+  #     source: "你核对到的链接"
+  addresses: []
+  alert_btc: 100
+  unusual_fraction: 0.25
+  unusual_min_btc: 10
+  interval_seconds: 180
+  jitter_seconds: 40
+  endpoints:
+    - "https://mempool.space/api"
+    - "https://blockstream.info/api"
+  explorer_tx: "https://mempool.space/tx/{txid}"
+
+news:
+  interval_seconds: 420
+  jitter_seconds: 90
+  max_age_hours: 36
+  max_alerts_per_poll: 5
+  company_terms:
+    - "MSTR"
+    - "STRC"
+    - "STRK"
+    - "STRF"
+    - "STRD"
+    - "MicroStrategy"
+    - "Strategy Inc"
+    - "微策略"
+    - "Michael Saylor"
+    - "Saylor"
+    - "塞勒"
+  alert_terms:
+    - "death spiral"
+    - "死亡螺旋"
+    - "做空"
+    - "short seller"
+    - "short report"
+    - "卖出比特币"
+    - "出售比特币"
+    - "sold bitcoin"
+    - "sells bitcoin"
+    - "bitcoin sale"
+    - "减持比特币"
+    - "现金耗尽"
+    - "资金链"
+    - "脱锚"
+    - "跌破"
+    - "停止回购"
+    - "暂停回购"
+    - "回售"
+    - "convertible put"
+    - "可转债"
+    - "增发"
+    - "美元储备"
+  sources:
+    - name: "必应新闻"
+      kind: rss
+      enabled: true
+      require_company: true
+      url: "https://www.bing.com/news/search?q=%28MSTR+OR+STRC+OR+MicroStrategy+OR+%E5%BE%AE%E7%AD%96%E7%95%A5%29&format=rss&setlang=zh-CN"
+    - name: "谷歌新闻"
+      kind: rss
+      enabled: true
+      require_company: true
+      url: "https://news.google.com/rss/search?q=MSTR+OR+STRC+OR+MicroStrategy+OR+%E5%BE%AE%E7%AD%96%E7%95%A5&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+    - name: "Seeking Alpha"
+      kind: rss
+      enabled: true
+      require_company: false
+      url: "https://seekingalpha.com/api/sa/combined/MSTR.xml"
+    - name: "Yahoo Finance"
+      kind: rss
+      enabled: true
+      require_company: false
+      url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=MSTR&region=US&lang=en-US"
+    - name: "财联社电报"
+      kind: cls
+      enabled: true
+      require_company: true
+      url: "https://www.cls.cn/api/cache?app=CailianpressWeb&name=telegraph&os=web&sv=8.7.9"
+    - name: "华尔街见闻快讯"
+      kind: wallstcn
+      enabled: true
+      require_company: true
+      url: "https://api-one.wallstcn.com/apiv1/content/lives?channel=global-channel&limit=30"
+    - name: "东方财富"
+      kind: eastmoney
+      enabled: true
+      require_company: true
+      url: "https://np-listapi.eastmoney.com/comm/web/getNewsByColumns?client=web&biz=web_news_col&column=350&order=1&needInteractData=0&page_index=1&page_size=30&req_trace=mstrwatch"
+
+telegram:
+  bot_token: ""
+  chat_id: ""
+
+webhook:
+  url: ""
+
+email:
+  smtp_host: ""
+  smtp_port: 587
+  smtp_user: ""
+  smtp_password: ""
+  mail_from: ""
+  mail_to: ""
+  use_tls: true

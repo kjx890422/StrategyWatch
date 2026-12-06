@@ -1,0 +1,5 @@
+BTC Purchased (1) Aggregate Purchase Price (in millions) (2) Average Purchase Price (2) Aggregate BTC Holdings Aggregate Purchase Price (in billions) (2) Average Purchase Price (2) 1,195 $ 71.5 $ 59,842 852,500 $ 64.30 $ 75,424
+During Period November 23, 2026 to November 29, 2026 Security Shares Repurchased Aggregate Purchase Price (in millions) STRF Stock (1) - $ - STRC Stock (1) 2,316,243 $ 227.1 Variable Rate Series A Perpetual Stretch Preferred Stock
+During the period from November 23, 2026 to November 29, 2026, Strategy used $17.1 million of the USD Reserve to fund the payment of dividends on its preferred stock. During the same period, Strategy used $227.1 million of USD Cash to fund repurchases of STRC Stock and $48.7 million of USD Cash to fund bitcoin purchases.
+$22.8 million of the bitcoin purchases were made using net proceeds from MSTR Stock sales and the rest of the bitcoin purchases were made using USD Cash.
+As of November 29, 2026, the balances of the USD Reserve and USD Cash were $3.71 billion and $810.6 million, respectively.
