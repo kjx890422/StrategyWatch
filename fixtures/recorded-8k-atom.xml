@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Strategy Inc (0001050446)</title>
+  <updated>2026-11-30T11:22:25-05:00</updated>
+  <entry>
+    <category label="form type" scheme="https://www.sec.gov/" term="8-K" />
+    <content type="text/xml">
+      <accession-number>0001193125-26-480940</accession-number>
+      <filing-date>2026-11-30</filing-date>
+      <filing-href>https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/0001193125-26-480940-index.htm</filing-href>
+      <filing-type>8-K</filing-type>
+      <form-name>Current report</form-name>
+      <items-desc>items 7.01 and 8.01</items-desc>
+      <size>511 KB</size>
+    </content>
+    <id>urn:tag:sec.gov,2008:accession-number=0001193125-26-480940</id>
+    <link href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/0001193125-26-480940-index.htm" rel="alternate" type="text/html" />
+    <summary type="html">&amp;lt;b&amp;gt;Filed:&amp;lt;/b&amp;gt; 2026-11-30 &amp;lt;b&amp;gt;AccNo:&amp;lt;/b&amp;gt; 0001193125-26-480940</summary>
+    <title>8-K - Current report</title>
+    <updated>2026-11-30T08:00:14-05:00</updated>
+  </entry>
+</feed>
